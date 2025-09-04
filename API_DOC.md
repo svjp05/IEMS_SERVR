@@ -951,7 +951,7 @@ curl -X GET \
 
 #### 获取最新数据
 ```
-GET /api/earthquake-data/latest
+GET /api/earthquakeData/earthquake-data/latest
 
 ```
 **描述**：获取最新的地震数据
@@ -962,9 +962,9 @@ GET /api/earthquake-data/latest
 | limit | number | 否 | 100 | 限制返回记录数（1-1000） |
 
 **请求示例**：
-```bash
+```bash 
 curl -X GET \
-  'http://localhost:5001/api/earthquake-data/latest?limit=50'
+  'http://localhost:5001/api/earthquakeData/earthquake-data/latest?limit=50'
 ```
 
 **成功响应示例**：

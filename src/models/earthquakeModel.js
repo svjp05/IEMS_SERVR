@@ -28,9 +28,9 @@
  * @property {string|number} id - 数据唯一标识符
  * @property {string} timestamp - 时间戳(ISO8601格式)
  * @property {string} deviceId - 设备标识符
- * @property {number} channel1 - 通道1地质信号
- * @property {number} channel2 - 通道2地质信号
- * @property {number} channel3 - 通道3地质信号
+ * @property {number} X - X轴地质信号
+ * @property {number} Y - Y轴地质信号
+ * @property {number} Z - Z轴地质信号
  * @property {number} [sampleRate] - 采样率，默认1000
  * @property {number} [gainSetting] - 增益设置，默认1
  * @property {number} [batteryVoltage] - 电池电压
@@ -43,9 +43,9 @@
  * 数据提交请求模型
  * @typedef {Object} EarthquakeDataSubmitRequest
  * @property {string} deviceId - 设备标识符
- * @property {number} channel1 - 通道1地质信号
- * @property {number} channel2 - 通道2地质信号
- * @property {number} channel3 - 通道3地质信号
+ * @property {number} X - X轴地质信号
+ * @property {number} Y - Y轴地质信号
+ * @property {number} Z - Z轴地质信号
  * @property {string} [timestamp] - 时间戳(ISO8601格式，未提供时自动生成)
  * @property {number} [sampleRate] - 采样率
  * @property {number} [gainSetting] - 增益设置
@@ -85,22 +85,22 @@ function validateEarthquakeData(data) {
   }
 
   // 验证通道数据
-  if (data.channel1 === undefined || data.channel1 === null) {
-    errors.push('缺少通道1数据(channel1)');
-  } else if (typeof data.channel1 !== 'number') {
-    errors.push('通道1数据(channel1)必须是数字类型');
+  if (data.X === undefined || data.X === null) {
+    errors.push('缺少X轴数据(X)');
+  } else if (typeof data.X !== 'number') {
+    errors.push('X轴数据(X)必须是数字类型');
   }
 
-  if (data.channel2 === undefined || data.channel2 === null) {
-    errors.push('缺少通道2数据(channel2)');
-  } else if (typeof data.channel2 !== 'number') {
-    errors.push('通道2数据(channel2)必须是数字类型');
+  if (data.Y === undefined || data.Y === null) {
+    errors.push('缺少Y轴数据(Y)');
+  } else if (typeof data.Y !== 'number') {
+    errors.push('Y轴数据(Y)必须是数字类型');
   }
 
-  if (data.channel3 === undefined || data.channel3 === null) {
-    errors.push('缺少通道3数据(channel3)');
-  } else if (typeof data.channel3 !== 'number') {
-    errors.push('通道3数据(channel3)必须是数字类型');
+  if (data.Z === undefined || data.Z === null) {
+    errors.push('缺少Z轴数据(Z)');
+  } else if (typeof data.Z !== 'number') {
+    errors.push('Z轴数据(Z)必须是数字类型');
   }
 
   // 验证时间戳
@@ -139,9 +139,9 @@ function formatEarthquakeData(data) {
     id: data.id,
     timestamp: data.timestamp ? new Date(data.timestamp).toISOString() : new Date().toISOString(),
     deviceId: data.deviceId,
-    channel1: typeof data.channel1 === 'number' ? data.channel1 : parseFloat(data.channel1),
-    channel2: typeof data.channel2 === 'number' ? data.channel2 : parseFloat(data.channel2),
-    channel3: typeof data.channel3 === 'number' ? data.channel3 : parseFloat(data.channel3),
+    X: typeof data.X === 'number' ? data.X : parseFloat(data.X),
+    Y: typeof data.Y === 'number' ? data.Y : parseFloat(data.Y),
+    Z: typeof data.Z === 'number' ? data.Z : parseFloat(data.Z),
     sampleRate: data.sampleRate || 1000,
     gainSetting: data.gainSetting || 1,
     metadata: data.metadata || {}
